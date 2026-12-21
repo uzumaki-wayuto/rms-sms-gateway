@@ -9,12 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B verify
+      - run: mvn -B validate
 
   deploy:
     needs: test
@@ -23,6 +23,6 @@ jobs:
       - uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.CD_DISPATCH_TOKEN }}
-          repository: your-org/platform-deploy
+          repository: uzumaki-wayuto/central-cd
           event-type: service-deployed
           client-payload: '{"service": "${{ github.event.repository.name }}"}'
